@@ -82,7 +82,7 @@ Ingestion i retrieval računaju embeddinge preko modula `llm`, tako da svi poziv
 | Sloj | Tehnologija | Napomena |
 | --- | --- | --- |
 | Jezik i runtime | Java 25, virtualne dretve | LLM pozivi su dugi I/O pozivi |
-| Framework | Spring Boot 4, Spring AI 2.x | ChatClient, Advisori, VectorStore, alati |
+| Framework | Spring Boot 4, Spring AI 2.x | ChatClient, Advisori, alati, samo u modulu `llm`; vektorska pretraga je vlastiti SQL nad `chunk`, da filtar prava ostane u upitu |
 | Modularnost | Spring Modulith + ArchUnit | Granice modula provjerene testovima |
 | Baza | PostgreSQL + pgvector + full-text | Jedna baza za vektore, tekst i metapodatke |
 | Migracije | Flyway | Shema verzionirana uz kod |
@@ -240,7 +240,7 @@ Evaluacija je dio builda, a ne zaseban projekt: nijedna promjena prompta, modela
 
 - LLM sudac koristi drugačiji model od onog koji odgovara i provjerava se na ručno ocijenjenom uzorku od 30 odgovora prije nego što mu se vjeruje.
 - Svako pitanje pokreće se 3 puta jer model nije determinističan; bilježi se prosjek.
-- Evaluacija se pokreće kao poseban JUnit/Gradle zadatak u CI-u; build pada ako neka provjera padne ispod praga.
+- Evaluacija se pokreće kao poseban JUnit zadatak u CI-u (Maven profil `eval`); build pada ako neka provjera padne ispod praga.
 - Jednom tjedno pregled 20–30 nasumičnih produkcijskih tragova i razvrstavanje grešaka po kategorijama.
 
 ## Sigurnost i usklađenost
@@ -294,10 +294,12 @@ Puna strategija testiranja je u repou, u `docs/process/testing-strategy.md`: 17 
 
 Svaka faza završava sustavom koji radi od početka do kraja i izmjerenom brojkom. Uz 8–10 sati tjedno, ukupno oko 12 tjedana.
 
-1. **Kostur (tjedni 1–2)**
-   - Spring Boot projekt s modulima, Docker Compose, Flyway shema, OpenTelemetry
+1. **Kostur (tjedni 1–2, zbog pilota procesa do 3)**
+   - Spring Boot projekt s modulima, Docker Compose, Flyway shema (`document` i `chunk`), OpenTelemetry
    - `AGENTS.md` s pravilima arhitekture, ArchUnit test granica
-   - Završeno kad: build i testovi prolaze u CI-u, aplikacija se diže jednom naredbom
+   - Tanki presjek s fakeovima: izmišljeni korisnik pita preko JSON endpointa i dobiva lažni odgovor s izvorom iz jednog dokumenta za koji ima prava; bez UI-a, SSE-a i pravih modela
+   - Faza je i pilot razvojnog procesa (`docs/process/pilot-run.md`); plan: `docs/phases/phase-1.md`
+   - Završeno kad: CI na `main` stvarno pokreće format, jedinične, granične i integracijske testove; podmetnuto kršenje granice ruši build; `docker compose up` diže cijeli stack i health je UP; smoke testovi prolaze u CI-u nad Composeom; izmjereni su hladni start, trajanje CI-a i p50 zahtjeva; barem jedan topic prošao je cijeli proces do merge-a
 2. **Tanki presjek (tjedni 3–4)**
    - Unos 10 dokumenata, samo vektorski dohvat, odgovor s izvorom kroz API i jednostavan web chat sa streamingom; sintetički korpus dokumenata, izmišljeni korisnici i mock servisi (ADR 0006)
    - Testni skup od 20 pitanja i prva evaluacija
@@ -365,6 +367,7 @@ Sve odluke donio je Luka; zapis je u repou, u `docs/adr/` ili u navedenoj datote
 
 | Datum | Odluka | Zapis |
 | --- | --- | --- |
+| 2026-12-16 | Faza 1 kao tanki presjek s fakeovima, 5 topica u 4 vala, V1 samo `document` i `chunk`, Spring Security od prve faze | `docs/phases/phase-1.md` |
 | 2026-12-16 | Sustav radi na sintetičkim dokumentima, izmišljenim korisnicima i mock servisima; pravi podaci tek uz pisano odobrenje firme | ADR 0006 |
 | 2026-12-16 | Besplatni modeli: Mistral za odgovore, Gemini Flash-Lite kao rezervni model i LLM sudac, bge-m3 na vlastitom serveru za embeddinge | ADR 0005 |
 | 2026-12-16 | Deploy na Oracle Cloud Always Free; pravi dokumenti tek uz pisano odobrenje firme | ADR 0004 |

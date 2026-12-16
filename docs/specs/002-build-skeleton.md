@@ -326,7 +326,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T5
 
 ### T7 – One red run on real code
-- [ ] done
+- [x] done
 - Tier: light – two mechanical commits and a command · Size: ~15 lines, 1 file added then removed
 - Files: `src/main/java/com/example/assistant/retrieval/PlantedViolation.java` (references `com.example.assistant.llm.internal.fake.FakeEmbeddingPort`)
 - Steps: commit `002: planted boundary violation (reverted in the next commit)`; run `./mvnw -B test` and confirm it fails in `ArchitectureTest` and `ModularityTest`; `git revert --no-edit HEAD`, then amend the revert message (not the planted commit) to add the last ~30 lines of the red output; run `./mvnw -B test` green. The empty-module list does not change (the planted class is reverted). Tick the box in the spec in a separate commit after the revert.

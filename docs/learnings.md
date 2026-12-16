@@ -71,3 +71,10 @@ Format (newest at the bottom):
 - Evidence: src/test/java/com/example/assistant/ModuleRules.java; temporary planted classes (retrieval → `llm.internal`, tools → `llm`) made the internal rule, the table rule, the empty-module check and Modulith `verify()` fail as expected, and were deleted before the commit
 - Suggested change: `.claude/skills/java25-spring-boot/references/architecture.md` §8: add the "one condition over the root with a dependency table" pattern for module tables with modules that may be empty
 - Status: open
+
+### L8 – Maven output pasted into a commit message needs ASCII; the red run is expected to be red
+- Date / step / scope: 2026-12-16 / build / spec 002 T7
+- What happened: `git revert` with a Maven tail in the message printed "commit message did not conform to UTF-8": the Windows console wrote the Modulith "Violations" line in a non-UTF-8 encoding (a replacement character). Replacing non-printable bytes with `?` (`LC_ALL=C sed`) before `git commit --amend -F` fixed it. The planted commit is red on purpose (AC16), so `/build` must not treat the step as a failed task; the red run and the green revert are both expected.
+- Evidence: T7 commits 57100d7 (planted, red 45 tests, 2 failures, 1 error) and d813ced (revert, green 45 tests); the message warning on the first revert
+- Suggested change: `.claude/skills/build/SKILL.md` (or `docs/process/`): for a planted-violation task, sanitize captured output before committing it, and mark the planted commit as expected-red
+- Status: open

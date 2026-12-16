@@ -317,7 +317,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T4
 
 ### T6 – Planted violation fixtures
-- [ ] done
+- [x] done
 - Tier: standard – test fixtures following T5's rule object, clear pattern · Size: ~260 lines, ~16 small files
 - Files: `src/test/java/com/example/archfixtures/<case>/<module>/*.java` for the six cases in AC8 (each case is its own mini root with only the modules it needs; the Spring AI case imports a real class from `spring-ai-commons`); `src/test/java/com/example/assistant/ModuleRulesFixtureTest.java`
 - Test types: architecture (negative)

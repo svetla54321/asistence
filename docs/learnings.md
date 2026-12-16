@@ -64,3 +64,10 @@ Format (newest at the bottom):
 - Evidence: `./mvnw -B validate` with only one of the three patterns: 54 "banned via the exclude/include list" lines each; without them validate passes; `requireReleaseDeps` passes on the same tree; decided as D20 in spec 002
 - Suggested change: `.claude/skills/spec/SKILL.md` (dependency checklist): do not specify Enforcer version wildcards for pre-release bans; use `requireReleaseDeps` for SNAPSHOT and a separate check for M/RC; name the exact Central artifact (classifier) for downloads
 - Status: open
+
+### L7 – One rule over the whole root avoids failOnEmptyShould on empty modules
+- Date / step / scope: 2026-12-16 / build / spec 002 T5
+- What happened: per-module ArchUnit rules (`noClasses().that().resideInAPackage(root + ".retrieval..")`) fail with "failed to check any classes" while a module is empty, which tempts `allowEmptyShould` or `optionalLayer`. `ModuleRules` instead applies one custom `ArchCondition` to every class under the root and checks each dependency against the table (`Map<module, allowed modules>`), so it stays non-empty as long as the root has a class, needs no per-root empty list, and works unchanged on small fixture roots. Spring Modulith 2.2 also detects modules that contain only an annotated `package-info` (it writes docs for all six).
+- Evidence: src/test/java/com/example/assistant/ModuleRules.java; temporary planted classes (retrieval → `llm.internal`, tools → `llm`) made the internal rule, the table rule, the empty-module check and Modulith `verify()` fail as expected, and were deleted before the commit
+- Suggested change: `.claude/skills/java25-spring-boot/references/architecture.md` §8: add the "one condition over the root with a dependency table" pattern for module tables with modules that may be empty
+- Status: open

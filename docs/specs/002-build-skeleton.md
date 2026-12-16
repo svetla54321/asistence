@@ -308,7 +308,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T3
 
 ### T5 – Module packages and boundary rules
-- [ ] done
+- [x] done
 - Tier: heavy – cross-module design; the rules are what the whole phase relies on, and a rule that passes on nothing is the top risk · Size: ~230 lines, 9 files
 - Files: `src/main/java/com/example/assistant/{api,assistant,retrieval,ingestion,tools}/package-info.java` (`@NullMarked`, one-line Javadoc with the module's role from AGENTS.md); `pom.xml` (`archunit-junit5` 1.5.1, `spring-modulith-starter-test`, `spring-ai-commons` test scope); `src/test/java/com/example/assistant/ModuleRules.java`, `ArchitectureTest.java`, `ModularityTest.java`
 - Test types: architecture

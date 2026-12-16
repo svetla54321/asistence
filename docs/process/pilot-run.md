@@ -5,7 +5,7 @@ The workflow has not run on a real project yet. Until it has, every rule in it i
 ## Before you start
 
 1. Empty GitHub repo; unpack this package at its root; commit and push to `main` yourself (the only direct push).
-2. Branch protection on `main`: PRs only, required checks `CI` and `Process checks`, at least one approval, no force push.
+2. Branch protection on `main`: PRs only, required checks `CI` and `Process checks`, no force push. Required approvals: 0 if you work alone (GitHub does not let you approve your own PR); 1 once a second person joins.
 3. Labels: `idea`, `topic`, `spec-ready`, `run-evals`, `process-override`. GitHub Project board with auto-add and "PR merged → Done".
 4. `gh auth login`; Claude Code installed; `/install-github-app` for the PR review workflow; `ANTHROPIC_API_KEY` secret.
 5. Start a notebook file outside the repo (or a doc) for observations during the pilot.

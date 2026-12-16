@@ -11,20 +11,35 @@ concurrency:
 
 jobs:
   build:
+    name: CI
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v6
+      # Phase 1 creates the Maven project. Until then there is nothing to build, so skip instead of failing.
+      - name: Detect Maven project
+        id: mvn
+        run: |
+          if [ -f mvnw ] && [ -f pom.xml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No Maven wrapper or pom.xml yet; build steps skipped."
+          fi
       - uses: actions/setup-java@v4
+        if: steps.mvn.outputs.present == 'true'
         with:
           distribution: temurin
           java-version: "25"
           cache: maven
       - name: Format check
+        if: steps.mvn.outputs.present == 'true'
         run: ./mvnw -q -B spotless:check
       - name: Unit tests (incl. module boundaries)
+        if: steps.mvn.outputs.present == 'true'
         run: ./mvnw -q -B test
       - name: Integration tests (Testcontainers)
+        if: steps.mvn.outputs.present == 'true'
         run: ./mvnw -q -B verify -DskipUnitTests

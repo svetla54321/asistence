@@ -107,8 +107,8 @@ Prvi prolaz je pilot: slijedite `docs/process/pilot-run.md` i nakon Faze 1 pokre
 
 1. U Claude Codeu: `/install-github-app` (instalira Claude GitHub App, sprema secret i workflowe). Ako ga koristite, preskočite `claude.yml` i `claude-review.yml` iz ovog paketa ili ih pustite da ih zamijeni.
 2. Secreti: `ANTHROPIC_API_KEY` (Claude Code u CI-u), `MISTRAL_API_KEY` i `GEMINI_API_KEY` (ključevi aplikacije za chat model, rezervni model i LLM suca; besplatni tierovi, ADR 0005).
-3. Zaštita grane `main` (Settings → Branches): obavezan PR, obavezan prolaz CI-a, barem 1 odobrenje čovjeka, bez direktnog pusha.
-4. Napravite labele `run-evals`, `idea`, `topic`, `spec-ready` i `process-override`; u zaštiti grane `main` označite obavezne provjere `CI` i `Process checks`.
+3. Zaštita grane `main` (Settings → Rules → Rulesets): obavezan PR, obavezne provjere `CI` i `Process checks`, bez force pusha i brisanja. Odobrenja: 0 dok radite sami (GitHub ne da odobriti vlastiti PR), 1 kad dođe drugi član tima.
+4. Napravite labele `run-evals`, `idea`, `topic`, `spec-ready` i `process-override`.
 5. Instalirajte `gh` (GitHub CLI) lokalno i prijavite se: `gh auth login`.
 6. Ploča za praćenje: GitHub → Projects → New project (Board). U Workflows uključite *Auto-add to project* za ovaj repo, *Item closed* → Done i *Pull request merged* → Done.
 

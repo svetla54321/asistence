@@ -43,3 +43,17 @@ Format (newest at the bottom):
 - Evidence: commit 669d929 output; `python3 scripts/check-setup.py`
 - Suggested change: topic #2 adds `.gitattributes` rules (`* text=auto eol=lf`, `mvnw` with exec bit); README quickstart and `docs/process/pilot-run.md` "Before you start" mention Python 3 (`py -3` on Windows)
 - Status: open
+
+### L4 – Fakes move to src/main; three rule texts now disagree with spec 002
+- Date / step / scope: 2026-12-16 / plan / spec 002
+- What happened: the person decided (spec 002, D5) that the deterministic fakes live in `src/main` in `llm.internal.fake`, behind `assistant.llm.provider=fake`, because topics D and E run the app without a model key. Rule texts still say otherwise, and they may only change through `/retro`.
+- Evidence: docs/specs/002-build-skeleton.md D5, D13; docs/adr/0007-llm-ports-and-fakes.md
+- Suggested change: `AGENTS.md` "Unit tests never call a real model": fakes are in `llm.internal.fake` (main) with programmable helpers in `src/test/.../llm/fake/`; `.claude/agents/test-reviewer.md` item 3 the same; `.claude/rules/llm-module.md`: price tables live in `config/llm.yml`, not `application.yml`
+- Status: open
+
+### L5 – Advisors agreed on the main gaps; the challenger's "settle it in /spec" saved a stop in /build
+- Date / step / scope: 2026-12-16 / plan / spec 002
+- What happened: the phase plan left versions and the formatter to a spike inside `/build` and the fake location to `/spec`. The challenger pointed out that every one of these would stop `/build`. Versions were checked on Maven Central during `/spec` and pinned with written fallbacks, so the build has no open choice. All four advisors independently flagged boundary tests passing on nothing (empty modules, `allowEmptyShould`, 0 imported classes) and empty CI steps.
+- Evidence: docs/specs/002-build-skeleton.md "Version pins", D2, D10, D11
+- Suggested change: `.claude/skills/phase/SKILL.md`: a topic's "`/spec` must settle" list should never hand a choice to `/build` ("from the spike"); prefer a fallback written in the spec. `.claude/skills/spec/SKILL.md`: check registries for current versions during planning when a topic adds dependencies
+- Status: open

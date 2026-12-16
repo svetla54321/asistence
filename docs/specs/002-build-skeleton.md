@@ -264,7 +264,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 `/build` runs each task in a fresh builder of its tier (`docs/process/model-routing.md`), commits it and ticks its box, without check-ins. It stops only for a decision that is not in the table above.
 
 ### T1 – Build bootstrap and version check
-- [ ] done
+- [x] done
 - Tier: heavy – bootstrap and supply chain; first contact with unverified versions on Java 25, cause of any failure unknown (pre-mortem #4) · Size: ~220 lines, 7 files (+ generated `mvnw`, `mvnw.cmd`)
 - Files: `.gitattributes` (add `* text=auto eol=lf`, `*.cmd text eol=crlf`, `*.jar binary`; keep the existing lines), then one `git add --renormalize .`; `mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`; `pom.xml`; `src/main/java/com/example/assistant/AssistantApplication.java`; `src/main/resources/application.yml`; `src/test/java/com/example/assistant/ApplicationContextIT.java`; `.github/workflows/ci.yml` (remove the "Detect Maven project" step and every `if: steps.mvn.outputs.present == 'true'`)
 - Steps the builder follows:
@@ -278,7 +278,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Tests first: `ApplicationContextIT.contextStarts`
 - Covers: AC1 (partly), AC2, AC3, AC4, AC5, AC14
 - Depends on: –
-- T1 outcome: <builder writes the version set and formatter used>
+- T1 outcome: pinned set used, no fallback: Spring Boot 4.2.0, Spring AI BOM 2.1.0, Spring Modulith BOM 2.2.0, Spotless 3.12.0 with palantir-java-format 2.103.0 (Java 25 syntax OK, idempotent), Maven 3.10.3 via wrapper 3.3.4 `only-script` (from `-only-script.zip`; the `-bin.zip` holds the jar variant). Extra: `maven-site-plugin` 3.22.0 pinned in `pluginManagement` (the default Maven 3.10.3 uses) for `requirePluginVersions`; pre-release ban per D20.
 
 ### T2 – LLM port types
 - [ ] done

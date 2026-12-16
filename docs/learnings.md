@@ -57,3 +57,10 @@ Format (newest at the bottom):
 - Evidence: docs/specs/002-build-skeleton.md "Version pins", D2, D10, D11
 - Suggested change: `.claude/skills/phase/SKILL.md`: a topic's "`/spec` must settle" list should never hand a choice to `/build` ("from the spike"); prefer a fallback written in the spec. `.claude/skills/spec/SKILL.md`: check registries for current versions during planning when a topic adds dependencies
 - Status: open
+
+### L6 – Enforcer cannot ban pre-release versions with version wildcards; wrapper zip name in spec was the jar variant
+- Date / step / scope: 2026-12-16 / build / spec 002 T1
+- What happened: AC5 asks for `bannedDependencies` excludes `*:*:*-SNAPSHOT`, `*:*:*-M*`, `*:*:*-RC*`. Each of them alone marks all 54 dependencies as banned (Enforcer 3.6.3): when the wildcard does not match, the matcher falls back to reading the version as a soft requirement "this version or higher", and `*-…` sorts below every real version. The build stopped for a decision. Also, T1 step 1 names `maven-wrapper-distribution-3.3.4-bin.zip`, which holds the jar-based `mvnw` and `maven-wrapper.jar`; the `only-script` scripts are in `-only-script.zip` (Central has `.sha1`, no `.sha512`, for both).
+- Evidence: `./mvnw -B validate` with only one of the three patterns: 54 "banned via the exclude/include list" lines each; without them validate passes; `requireReleaseDeps` passes on the same tree; decided as D20 in spec 002
+- Suggested change: `.claude/skills/spec/SKILL.md` (dependency checklist): do not specify Enforcer version wildcards for pre-release bans; use `requireReleaseDeps` for SNAPSHOT and a separate check for M/RC; name the exact Central artifact (classifier) for downloads
+- Status: open

@@ -290,7 +290,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T1
 
 ### T3 – Deterministic fakes
-- [ ] done
+- [x] done
 - Tier: standard – plain logic with tests, one module · Size: ~250 lines, 4 files
 - Files: `src/main/java/com/example/assistant/llm/internal/fake/FakeChatPort.java`, `FakeEmbeddingPort.java` (plain classes, no Spring annotations; wired in T4); `src/test/java/com/example/assistant/llm/internal/fake/FakeChatPortTest.java`, `FakeEmbeddingPortTest.java`
 - Test types: unit

@@ -299,7 +299,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T2
 
 ### T4 – Wiring, provider guard and info
-- [ ] done
+- [x] done
 - Tier: standard – Spring configuration and context tests, one module · Size: ~200 lines, 8 files
 - Files: `src/main/java/com/example/assistant/llm/internal/LlmProperties.java`, `LlmConfiguration.java`, `LlmInfoContributor.java`; `src/main/resources/config/llm.yml`, `application-local.yml`; `application.yml` (imports, actuator exposure, virtual threads); `pom.xml` (`spring-boot-starter-webmvc`, `spring-boot-starter-actuator` and their test starters); `src/test/java/com/example/assistant/llm/internal/LlmConfigurationTest.java` (`ApplicationContextRunner`); `ApplicationContextIT` (extend)
 - Test types: unit (context runner), integration (`ApplicationContextIT`, random port)

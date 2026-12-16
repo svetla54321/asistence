@@ -1,3 +1,21 @@
 spring:
   application:
     name: assistant
+  threads:
+    virtual:
+      enabled: true
+  config:
+    import:
+      - optional:classpath:config/llm.yml
+      - optional:classpath:config/db.yml
+      - optional:classpath:config/security.yml
+      - optional:classpath:config/observability.yml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: false

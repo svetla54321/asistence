@@ -1,0 +1,5 @@
+# Owned by the llm module. The provider has no default: set assistant.llm.provider (profile local sets it to fake).
+assistant:
+  llm:
+    fake:
+      token-delay: 0ms

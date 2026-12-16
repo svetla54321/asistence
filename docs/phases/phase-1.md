@@ -26,7 +26,7 @@ Original line in `docs/spec.md`: "build i testovi prolaze u CI-u, aplikacija se 
 ## Big picture
 
 - What the phase really has to deliver: the base for phase 2 (ingestion, vector retrieval, web chat with SSE, synthetic corpus, first eval) and a first honest run of the workflow.
-- What the phase definition was missing: a measured number (the spec's own rule for every phase), a checkable done-when line, an `ingestion_run` table and `UNIQUE(source, source_ref)` in the data model, a `tsv` column that needs a title `chunk` does not have, a primary key decision, a data access ADR. "VectorStore" in the stack table contradicts the module rules. The repo was not set up as `pilot-run.md` step 2 expects (public repo, `main` unprotected, no secret scanning or Dependabot, Claude review failing without a key). `.gitattributes` does not cover `mvnw`.
+- What the phase definition was missing: a measured number (the spec's own rule for every phase), a checkable done-when line, an `ingestion_run` table and `UNIQUE(source, source_ref)` in the data model, a `tsv` column that needs a title `chunk` does not have, a primary key decision, a data access ADR. "VectorStore" in the stack table contradicts the module rules. The repo is public and has no secret scanning, push protection or Dependabot. The `main` ruleset and the disabled Claude workflows were already in place from setup (the risk advisor first reported `main` as unprotected because it only checked classic branch protection). `.gitattributes` does not cover `mvnw`.
 - The challenger's strongest objection: a pure skeleton is a horizontal layer with no behaviour; empty modules make the boundary tests and the reviewers pass for nothing. Answered by choosing a thin walking skeleton.
 - AGENTS.md already exists; the phase item "AGENTS.md s pravilima arhitekture" is covered. Topic A makes its commands true (`-DskipUnitTests`, `-Peval`, `spotless`, profile `local`).
 
@@ -47,7 +47,7 @@ All decided by Luka Svetlečić on 2026-12-16.
 | P9 | Tracing | OTel starter with `trace_id` in logs and optional local Grafana; `trace_id` in logs only; full OTel and Grafana always on | Boot 4 OpenTelemetry starter, `trace_id`/`span_id` in logs with a test, OTLP export configurable and off by default, `grafana/otel-lgtm` under Compose profile `observability`. |
 | P10 | Ollama | Compose profile, not in CI; not until phase 2; always on with model pull | Compose profile `embeddings`, no automatic model pull, not part of the CI smoke or readiness. |
 | P11 | Repo settings | person sets them before topic 1; chore PR in wave 1; later | Person, before topic 1 (see "Before wave 1"). `dependabot.yml` and SHA pins go into topic C. |
-| P12 | Claude review in CI | label only with a spend limit; off for the pilot; OAuth token; every push | Runs only on a label, with a monthly spend limit. Changed in topic C. |
+| P12 | Claude review in CI | stays disabled for the pilot; label only with a spend limit; OAuth token with a label trigger | Stays disabled, as set up before the phase; local `/review` only. `/retro phase 1` decides whether CI review is worth it. (First answered "label only" on the wrong premise that it failed on every PR; re-asked once the workflows turned out to be disabled already.) |
 | P13 | Package root | keep `com.example.assistant`; real name now; personal namespace | Keep `com.example.assistant`. A rename to `hr.primjer.assistant` was considered and not approved; AGENTS.md stays unchanged. |
 | P14 | Where `docs/spec.md` gets fixed | phase 1 and obvious errors in the plan PR, schema in its topic; everything in the plan PR; only in topics | Plan PR: phase 1 text, "JUnit/Gradle" to Maven, "VectorStore" removed. Schema gaps: Documentation task of topic B. |
 | P15 | Dev environment | Docker Desktop on a personal machine; Rancher Desktop on a company machine; Docker Engine in WSL2 | Docker Desktop (WSL2) on a personal machine. README quickstart notes WSL memory for Ollama and `core.longpaths`. |
@@ -70,7 +70,6 @@ All decided by Luka Svetlečić on 2026-12-16.
 | Risk | Likelihood | Impact | Mitigation or accepted |
 | --- | --- | --- | --- |
 | CI over 15 min once the image build and Compose smoke run | low–med | med | no Ollama in CI; Maven and layer cache; PR CI time is measured (done-when 5) |
-| Claude review red or costly on every PR | high until topic C | low | label trigger and spend limit (P12); a red run before that is a known false alarm |
 | First build hits the stop hook timeout (cold `~/.m2`) | med | med | run the first `./mvnw test` by hand before `/build` of topic A |
 | `/build` stops at permission prompts for `docker compose` / `docker build` | med | med | person adds allow rules in `.claude/settings.json` before topics B and E |
 | Process check false alarms on the first PRs | high | low | logged as pilot findings, not failures; `process-override` exists |
@@ -88,9 +87,7 @@ All decided by Luka Svetlečić on 2026-12-16.
 
 ## Before wave 1 (person only)
 
-- Ruleset on `main`: required checks `CI` and `Process checks`, no force push or deletion, admin bypass allowed, no "up to date" requirement.
-- Secret scanning with push protection; Dependabot alerts.
-- A key or `CLAUDE_CODE_OAUTH_TOKEN` for the Claude review workflow, with a monthly spend limit.
+- Secret scanning with push protection; Dependabot alerts. (The `main` ruleset already exists.)
 - Allow rules for `docker compose` and `docker build` in `.claude/settings.json` (settings change only by a person).
 - `git config --global core.longpaths true`.
 
@@ -135,10 +132,10 @@ Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed
 
 ### C – CI and repo hygiene (issue #4)
 
-- Outcome: CI costs nothing by surprise, dependencies are watched, and `perf/` has a result format.
+- Outcome: dependencies and actions are watched and pinned, and `perf/` has a result format.
 - Mode: lite. No code, no new dependency, easy to undo. If `/spec` judges the workflow changes security-relevant, it switches to full (a decision for the person).
-- Covers: P11, P12; testing-strategy item "`perf/` structure".
-- Scope: Claude review workflow triggered by a label; `.github/dependabot.yml` for Maven, GitHub Actions and Docker; third-party actions pinned by SHA; `perf/results` and `perf/baselines` with a README describing the JSON format.
+- Covers: P11; testing-strategy item "`perf/` structure". The Claude workflows stay disabled (P12).
+- Scope: `.github/dependabot.yml` for Maven, GitHub Actions and Docker; third-party actions pinned by SHA; `perf/results` and `perf/baselines` with a README describing the JSON format.
 - Depends on: A (Maven ecosystem exists). Runs in parallel with B; they share no files.
 - Shared files: `.github/workflows/*.yml` (pins and trigger), `.github/dependabot.yml`, `perf/`.
 

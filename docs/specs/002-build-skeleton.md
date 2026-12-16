@@ -281,7 +281,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - T1 outcome: pinned set used, no fallback: Spring Boot 4.2.0, Spring AI BOM 2.1.0, Spring Modulith BOM 2.2.0, Spotless 3.12.0 with palantir-java-format 2.103.0 (Java 25 syntax OK, idempotent), Maven 3.10.3 via wrapper 3.3.4 `only-script` (from `-only-script.zip`; the `-bin.zip` holds the jar variant). Extra: `maven-site-plugin` 3.22.0 pinned in `pluginManagement` (the default Maven 3.10.3 uses) for `requirePluginVersions`; pre-release ban per D20.
 
 ### T2 – LLM port types
-- [ ] done
+- [x] done
 - Tier: standard – records with validation and two interfaces, one module, known pattern · Size: ~220 lines, 14 files
 - Files: `src/main/java/com/example/assistant/llm/` (`package-info.java` with `@NullMarked`, `ChatPort`, `ChatRequest`, `ChatMessage`, `Role`, `PromptRef`, `ChatEvent`, `ChatResult`, `TokenUsage`, `FinishReason`, `EmbeddingPort`, `Embedding`); `src/test/java/com/example/assistant/llm/ChatRequestTest.java`, `EmbeddingTest.java`, `TokenUsageTest.java`
 - Test types: unit

@@ -1,0 +1,22 @@
+# Claude Code: personal files and hook state
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.state/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Python bytecode
+__pycache__/
+*.pyc

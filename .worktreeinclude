@@ -1,0 +1,4 @@
+# Gitignored files copied into every worktree Claude Code creates (claude -w <name>)
+.env
+.env.local
+CLAUDE.local.md

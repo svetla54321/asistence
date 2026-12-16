@@ -1,0 +1,40 @@
+name: Evals
+
+# Run against real models (free tiers, ADR 0005). Started by hand, or by adding the "run-evals" label to a PR.
+# MISTRAL_API_KEY: the app's chat model. GEMINI_API_KEY: fallback model and the LLM judge.
+# These are the application's keys, not the Claude Code key. Free tiers have rate limits: keep one eval run at a time.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-evals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Run evals
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ./mvnw -q -B verify -Peval
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: target/eval/

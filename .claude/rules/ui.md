@@ -1,0 +1,12 @@
+---
+paths:
+  - "src/main/resources/templates/**"
+  - "src/main/resources/static/**"
+  - "src/main/css/**"
+  - "src/main/java/**/api/**"
+---
+- Load the `thymeleaf-htmx` skill (how to build) and the `ui-design` skill (how it looks) before changing anything here.
+- htmx 4 syntax only (explicit `:inherited`, `htmx:phase:action` events); no inline scripts, styles or `hx-on` (CSP).
+- Model and document text is untrusted: `th:text` everywhere; `th:utext` only for `SafeHtml` from the Markdown sanitizer.
+- Tailwind classes from theme tokens only, written whole; no raw hex colours in templates.
+- UI changes need the tests listed in `docs/process/testing-strategy.md` (escaping test for new output; Playwright flow if a user path changes; axe scan).

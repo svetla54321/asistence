@@ -1,6 +1,6 @@
 # 002 – Build and module skeleton
 
-Status: draft
+Status: approved
 Mode: full – new dependencies, module boundaries, public port API (fails every lite criterion in playbook section 9)
 Issue: #2
 Owner: Luka Svetlečić

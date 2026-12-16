@@ -1,7 +1,7 @@
 # Phase 1 – Kostur (walking skeleton)
 
 Status: approved (Luka Svetlečić, 2026-12-16)
-Milestone: Faza 1 – Kostur
+Milestone: Faza 1 – Kostur (#1)
 Related: docs/spec.md §Faze isporuke, docs/process/testing-strategy.md §Rollout by phase, docs/process/pilot-run.md
 
 ## Goal
@@ -103,16 +103,16 @@ Skipped as not relevant to phase 1: users and UX (UI starts in phase 2), AI qual
 
 | Wave | Topics | Runs |
 | --- | --- | --- |
-| 1 | A | alone |
-| 2 | B, C | in parallel |
-| 3 | D | alone |
-| 4 | E | alone |
+| 1 | A (#2) | alone |
+| 2 | B (#3), C (#4) | in parallel |
+| 3 | D (#5) | alone |
+| 4 | E (#6) | alone |
 
 Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed data goes in as a migration. No other topic adds a migration in phase 1.
 
 ## Topics
 
-### A – Build and module skeleton (issue #TBD)
+### A – Build and module skeleton (issue #2)
 
 - Outcome: a Maven project that builds in CI, with six modules whose boundaries fail the build when broken.
 - Mode: full. New dependencies, module boundaries.
@@ -122,7 +122,7 @@ Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed
 - Depends on: nothing. Spike first.
 - Shared files: creates `pom.xml`, `application.yml`, `mvnw`, `.gitattributes`; edits `.github/workflows/ci.yml`.
 
-### B – Database and local infrastructure (issue #TBD)
+### B – Database and local infrastructure (issue #3)
 
 - Outcome: Flyway V1 applies on Postgres with pgvector, in Compose and in Testcontainers.
 - Mode: full. Data model, migration, new dependencies.
@@ -133,7 +133,7 @@ Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed
 - Shared files: `pom.xml` (dependency lines), creates `docker-compose.yml`, own config file, `src/main/resources/db/migration/V1__*.sql`, `.env.example`.
 - Documentation task: update the data model section of `docs/spec.md` (document and chunk as built, remaining tables marked with the phase that adds them, `ingestion_run` and `UNIQUE` gaps noted).
 
-### C – CI and repo hygiene (issue #TBD)
+### C – CI and repo hygiene (issue #4)
 
 - Outcome: CI costs nothing by surprise, dependencies are watched, and `perf/` has a result format.
 - Mode: lite. No code, no new dependency, easy to undo. If `/spec` judges the workflow changes security-relevant, it switches to full (a decision for the person).
@@ -142,7 +142,7 @@ Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed
 - Depends on: A (Maven ecosystem exists). Runs in parallel with B; they share no files.
 - Shared files: `.github/workflows/*.yml` (pins and trigger), `.github/dependabot.yml`, `perf/`.
 
-### D – Walking skeleton: question to answer with a source (issue #TBD)
+### D – Walking skeleton: question to answer with a source (issue #5)
 
 - Outcome: a fictional user asks over a JSON endpoint and gets a fake answer citing a seeded document they may read; a user without the group gets nothing.
 - Mode: full. Security, permissions, SQL.
@@ -152,7 +152,7 @@ Migration numbers: V1 belongs to topic B. V2 is reserved for topic D if its seed
 - Depends on: A, B.
 - Shared files: `pom.xml` (security starter), own config file, possibly `V2__*.sql`.
 
-### E – Packaging, smoke and tracing (issue #TBD)
+### E – Packaging, smoke and tracing (issue #6)
 
 - Outcome: `docker compose up` starts the whole stack, CI runs a smoke suite against it, traces show up in logs, and the first numbers are recorded.
 - Mode: full. New dependencies, infrastructure.

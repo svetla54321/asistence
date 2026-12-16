@@ -79,8 +79,8 @@ Deploy još nije dio paketa: gdje aplikacija radi je odluka koju treba donijeti 
 | `docs/specs/` | Predložak speca: problem, razmotrene opcije, odluke, pretpostavke, rizici, kriteriji, taskovi, rollout, otvorena pitanja + primjer (001). | Vi |
 | `docs/adr/` | Predložak odluke + ADR 0001 (modularni monolit). | Vi |
 | `.github/workflows/ci.yml` | Format, unit i integracijski testovi na svakom PR-u. | CI |
-| `.github/workflows/claude-review.yml` | Automatski Claude review svakog PR-a, komentari na PR-u. | CI |
-| `.github/workflows/claude.yml` | `@claude` u komentaru issuea ili PR-a. | Vi |
+| `.github/workflows/claude-review.yml` | Automatski Claude review svakog PR-a, komentari na PR-u. Trenutno isključen (vidi Postavljanje na GitHubu). | CI |
+| `.github/workflows/claude.yml` | `@claude` u komentaru issuea ili PR-a. Trenutno isključen. | Vi |
 | `.github/workflows/eval.yml` | Plaćena evaluacija: ručno ili label `run-evals`. | Vi |
 
 Pravilo: smjernice idu u `AGENTS.md` i rules; ono što se nikad ne smije dogoditi ide u hook ili deny.
@@ -105,10 +105,10 @@ Prvi prolaz je pilot: slijedite `docs/process/pilot-run.md` i nakon Faze 1 pokre
 
 ## Postavljanje na GitHubu
 
-1. U Claude Codeu: `/install-github-app` (instalira Claude GitHub App, sprema secret i workflowe). Ako ga koristite, preskočite `claude.yml` i `claude-review.yml` iz ovog paketa ili ih pustite da ih zamijeni.
-2. Secreti: `ANTHROPIC_API_KEY` (Claude Code u CI-u), `MISTRAL_API_KEY` i `GEMINI_API_KEY` (ključevi aplikacije za chat model, rezervni model i LLM suca; besplatni tierovi, ADR 0005).
-3. Zaštita grane `main` (Settings → Branches): obavezan PR, obavezan prolaz CI-a, barem 1 odobrenje čovjeka, bez direktnog pusha.
-4. Napravite labele `run-evals`, `idea`, `topic`, `spec-ready` i `process-override`; u zaštiti grane `main` označite obavezne provjere `CI` i `Process checks`.
+1. Claude na GitHubu (`claude-review.yml`, `claude.yml`) treba Claude GitHub App i plaćeni `ANTHROPIC_API_KEY`. Dok nema budžeta, oba workflowa su isključena u Actions (`gh workflow disable`), a review se radi lokalno s `/review`. Za uključivanje: u Claude Codeu `/install-github-app` (njegov PR s workflowima ne mergajte, ovi iz paketa ostaju), dodajte secret `ANTHROPIC_API_KEY`, pa `gh workflow enable claude-review.yml` i `gh workflow enable claude.yml`.
+2. Secreti: `MISTRAL_API_KEY` i `GEMINI_API_KEY` (ključevi aplikacije za chat model, rezervni model i LLM suca; besplatni tierovi, ADR 0005). `ANTHROPIC_API_KEY` samo ako uključite Claude na GitHubu.
+3. Zaštita grane `main` (Settings → Rules → Rulesets): obavezan PR, obavezne provjere `CI` i `Process checks`, bez force pusha i brisanja. Odobrenja: 0 dok radite sami (GitHub ne da odobriti vlastiti PR), 1 kad dođe drugi član tima.
+4. Napravite labele `run-evals`, `idea`, `topic`, `spec-ready` i `process-override`.
 5. Instalirajte `gh` (GitHub CLI) lokalno i prijavite se: `gh auth login`.
 6. Ploča za praćenje: GitHub → Projects → New project (Board). U Workflows uključite *Auto-add to project* za ovaj repo, *Item closed* → Done i *Pull request merged* → Done.
 

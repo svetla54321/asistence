@@ -336,7 +336,7 @@ One task = one reviewable commit (aim for under ~300 changed lines; generated wr
 - Depends on: T6
 
 ### T8 – Documentation
-- [ ] done
+- [x] done
 - Tier: light – docs only · Size: small
 - Files: `README.md` (new: what the project is in two lines; prerequisites: Temurin 25, Docker Desktop with WSL2, Git with `core.longpaths true`, `gh`, `jq`, Python 3 as `py -3` on Windows; the commands from AGENTS.md that now work; `assistant.llm.provider` and profile `local`; the first build downloads Maven and dependencies and takes several minutes; module layout in one table; link to docs/spec.md and AGENTS.md); `docs/adr/0007-llm-ports-and-fakes.md` (status stays `proposed` until the PR merges, then `accepted` – note this in the PR); `docs/learnings.md` (T1 outcome if a fallback was taken). Not touched: `.env.example` (topic B creates it), `docs/runbooks/`, `docs/user/` (nothing user-facing), `docs/spec.md` (no requirement changed), AGENTS.md (changes only through `/retro`, see learnings L4)
 - Test types: none; the reviewer checks it

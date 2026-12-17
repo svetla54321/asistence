@@ -72,7 +72,7 @@ Deploy još nije dio paketa: gdje aplikacija radi je odluka koju treba donijeti 
 | `docs/process/planning-playbook.md` | Pravila planiranja: problem prije rješenja, cijela slika, opcije, pitanja, pre-mortem, pretpostavke, prag kvalitete. | Vi |
 | `.claude/agents/eval-analyst` | Grupiranje grešaka evaluacije. | Model |
 | `docs/reviews/` | Predložak zapisa reviewa: nalazi i vaše odluke (popravi / odbij, razlog). | Vi |
-| `.claude/settings.json` | Dozvole i hookovi. Otvaranje issuea, komentar, push i PR traže potvrdu; merge i push na `main` su zabranjeni. | Claude Code (strogo) |
+| `.claude/settings.json` | Dozvole i hookovi. Otvaranje issuea, komentar i evali traže potvrdu; push feature grane, PR i naredbe koje samo čitaju su dopušteni; merge, push na `main` i force push su zabranjeni. | Claude Code (strogo) |
 | `.claude/hooks/protect-paths.sh` | Blokira `.env`, `secrets/`, `target/`, primijenjene migracije, objavljene verzije prompta. | Claude Code (strogo) |
 | `.claude/hooks/stop-verify.sh` | Claude ne može završiti dok `spotless:apply test` ne prođe, ako je mijenjan kod. | Claude Code (strogo) |
 | `.worktreeinclude` | Kopira `.env` i osobne datoteke u svaki novi worktree. | – |

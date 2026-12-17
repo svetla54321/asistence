@@ -8,7 +8,7 @@ The person decides in planning and approves the release. Development (build, rev
 1. `/idea [topic]` – planning (for work outside a phase): propose candidates from the repo and issues; the person picks; open a GitHub issue.
 2. `/spec <issue>` – planning: ask the person every decision up front, write the spec with small ordered tasks. The person sets `Status: approved`.
 3. `/build <spec>` – implementation: orchestrates one fresh builder per task on its tier (light / standard / heavy), escalates when stuck, everything committed. Stop only for a high-impact decision.
-4. `/review <spec>` – release, in a fresh session: three reviewer subagents (correctness, security, tests) review the branch in parallel; Claude decides what to fix and records why; one question at the end: open the PR.
+4. `/review <spec>` – release, in a fresh session: three reviewer subagents (correctness, security, tests) review the branch in parallel; Claude decides what to fix and records why, then opens the PR itself unless a high-impact question or an eval is open.
 5. `/retro [spec | phase n]` – after a topic is merged and at the end of every phase: turn `docs/learnings.md`, review findings and escalations into proposed improvements to skills, rules and process docs; the person approves each.
 
 - Each topic is `Mode: lite` or `full` (playbook section 9); lite uses only the challenger in planning and one reviewer in release.

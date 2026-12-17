@@ -1,3 +1,9 @@
+# Default: normalize text files to LF in the repo and in the working copy (core.autocrlf=true on Windows would make them CRLF)
+* text=auto eol=lf
 # Shell scripts must keep LF line endings or bash fails on Windows checkouts
 *.sh text eol=lf
 *.py text eol=lf
+mvnw text eol=lf
+# Windows batch files need CRLF
+*.cmd text eol=crlf
+*.jar binary

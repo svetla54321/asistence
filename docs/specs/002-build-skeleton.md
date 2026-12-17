@@ -236,7 +236,8 @@ public record ChatResult(String text, String modelId, TokenUsage usage, FinishRe
 public record TokenUsage(int inputTokens, int outputTokens) {}
 public enum FinishReason { STOP, LENGTH }
 public interface EmbeddingPort { List<Embedding> embed(List<String> texts); String modelId(); int dimension(); }
-public record Embedding(float[] vector) {} // defensive copies, equals/hashCode/toString by content
+public record Embedding(float[] vector) {} // defensive copies, equals/hashCode by content; toString shows the dimension only (review R3)
+// ChatMessage, ChatRequest, ChatResult and ChatEvent.Token override toString with counts and ids only, never content (review R3)
 ```
 
 Fakes:

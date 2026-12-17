@@ -28,39 +28,41 @@ class ModuleRulesFixtureTest {
 
     @Test
     void reportsRetrievalCallingAssistant() {
-        assertReported("retrievalcallsassistant", ModuleRules::modulesRespectDependencyTable, "Retriever");
+        assertReported("retrievalcallsassistant", ModuleRules::modulesRespectDependencyTable, "retrieval.Retriever");
     }
 
     @Test
     void reportsAccessToOtherModulesInternal() {
-        assertReported("internalaccess", ModuleRules::noAccessToOtherModulesInternals, "Caller");
+        assertReported("internalaccess", ModuleRules::noAccessToOtherModulesInternals, "assistant.Caller");
     }
 
     @Test
     void reportsSpringAiOutsideLlm() {
-        assertReported("springaioutsidellm", ModuleRules::springAiOnlyInsideLlmInternal, "SpringAiUser");
+        assertReported("springaioutsidellm", ModuleRules::springAiOnlyInsideLlmInternal, "retrieval.SpringAiUser");
     }
 
     @Test
     void reportsCallIntoApi() {
-        assertReported("callintoapi", ModuleRules::modulesRespectDependencyTable, "Caller");
+        assertReported("callintoapi", ModuleRules::modulesRespectDependencyTable, "assistant.Caller");
     }
 
     @Test
     void reportsLlmCallingRetrieval() {
-        assertReported("llmcallsretrieval", ModuleRules::modulesRespectDependencyTable, "Port");
+        assertReported("llmcallsretrieval", ModuleRules::modulesRespectDependencyTable, "llm.Port");
     }
 
     @Test
     void reportsCycle() {
-        assertReported("modulecycle", ModuleRules::modulesAreFreeOfCycles, "Searcher");
+        assertReported("modulecycle", ModuleRules::modulesAreFreeOfCycles, "retrieval.Searcher");
     }
 
     @Test
     void modulithReportsInternalAccess() {
         ApplicationModules modules = ApplicationModules.of(FIXTURES + "internalaccess", location -> true);
 
-        assertThatThrownBy(modules::verify).isInstanceOf(Violations.class).hasMessageContaining("Caller");
+        assertThatThrownBy(modules::verify)
+                .isInstanceOf(Violations.class)
+                .hasMessageContaining(FIXTURES + "internalaccess.assistant.Caller");
     }
 
     /** The opposite direction: a table that is too strict would otherwise surface only in topics B–D. */
@@ -113,6 +115,6 @@ class ModuleRulesFixtureTest {
 
         assertThatThrownBy(() -> archRule.check(classes))
                 .isInstanceOf(AssertionError.class)
-                .hasMessageContaining(offender);
+                .hasMessageContaining(root + "." + offender);
     }
 }

@@ -48,21 +48,33 @@ If a task seems to need a new cross-module dependency, stop and propose it inste
 - `src/test/resources/eval/` is the eval dataset. Add cases, do not edit or delete existing ones
   without saying why in the PR.
 
-## Decisions: always ask a person
+## Decisions: who decides
 
-This applies to every kind of work in this repo: features, bug fixes, refactors, reviews, evals, docs, CI and deploy.
+The person decides in planning; Claude decides during development and asks only about high-impact decisions.
 
-A decision is any choice that is not already settled by the spec, an ADR, this file or the coding skills,
-and that a person could reasonably make differently. For example: behaviour users see, API or data model,
-a new dependency, library or provider, module boundaries, security and permissions, cost, scope (adding,
-dropping or postponing anything), deleting data, infrastructure and deploy.
-
-- Do not decide it yourself, and do not pick a "temporary" option to keep going.
-- Stop and ask: 2–4 options, the trade-off of each in one line, your recommendation first and why.
-- Record the answer where it belongs: the spec's Decisions table, or an ADR if it is architectural.
-- If you cannot ask (CI, headless or scheduled run), do not choose: leave the question in the PR or issue and stop that part of the work.
-- If you are unsure whether something is a decision, treat it as one.
-- Not decisions: choices inside the conventions and coding skills (names, local structure, which test helper). Follow the skills and do not ask about these.
+- **Planning** (`/phase`, `/idea`, `/spec`, `/retro`): the person decides every real decision, as in
+  `docs/process/planning-playbook.md`. This is where the questions belong. Ask enough here that build and
+  review need almost none.
+- **Development** (build, review and its fixes, bug fixes, refactors, CI, docs): decide yourself, record it,
+  and keep going. Stop and ask the person only for a **high-impact decision**:
+  - a new runtime dependency, library, provider or paid service;
+  - module boundaries, the data model, or a migration that changes or deletes existing data;
+  - security, permissions or document access (`allowed_groups`);
+  - behaviour users see or a public API that the spec does not describe;
+  - scope: dropping or postponing an acceptance criterion, or adding work outside the spec;
+  - anything that costs money (evals, paid APIs), infrastructure and deploy, or deleting data;
+  - anything else that is hard to undo, or that the person would likely change after seeing the PR at a
+    cost of more than about a day of work.
+- A high-impact question has 2–4 options, the trade-off of each in one line, and your recommendation first and why.
+  Record the answer in the spec's Decisions table, or in an ADR if it is architectural.
+- Everything else is Claude's call: choices inside the spec's intent, test design, which review findings to
+  fix, wording, local design. Choose what fits the spec, the ADRs and the skills best, and record it with a
+  one-line reason (spec Decisions table "decided by Claude" during the build, the review record during
+  review). The person sees it in the PR and can overrule it there.
+- If you cannot ask (CI, headless or scheduled run), do not make a high-impact decision. Leave the question in
+  the PR or issue and stop that part of the work.
+- Choices inside the conventions and coding skills (names, local structure, which test helper) are not decisions.
+  Follow the skills, and don't record them.
 
 ## Coding skills
 
@@ -79,11 +91,11 @@ dropping or postponing anything), deleting data, infrastructure and deploy.
 - Planning (`/phase`, `/idea`, `/spec`) follows `docs/process/planning-playbook.md`: broad view, at least three options per real decision, many questions in rounds, pre-mortem. It is the most important step and is never rushed.
 - Phases come from `docs/spec.md`; `/phase <n>` splits one into topics and records the plan in `docs/phases/`.
 - One topic = one issue = one spec (`docs/specs/<issue number>-<name>.md`) = one branch (`feat/<issue number>-<name>`) = one PR that closes the issue. Topics in the same wave run in parallel in separate worktrees; tasks inside a topic run in order on its branch.
-- A person takes part in planning (`/idea`, `/spec`) and in release (`/review`, merge). Implementation in between runs without check-ins, except for decisions (see above).
-- Specs live in `docs/specs/` (copy `_TEMPLATE.md`): acceptance criteria, all decisions with the person's answers, and small ordered tasks. The spec is the single source of detail; the issue only links to it.
+- A person takes part in planning (`/idea`, `/spec`) and in release (`/review`, merge). Implementation in between runs without check-ins, except for high-impact decisions (see above).
+- Specs live in `docs/specs/` (copy `_TEMPLATE.md`): acceptance criteria, all decisions with who decided them, and small ordered tasks. The spec is the single source of detail; the issue only links to it.
 - Code without an approved spec only for bug fixes and small refactors.
 - Decisions that change module boundaries, the data model or a provider get an ADR in `docs/adr/`.
-- Everything is committed on the feature branch, created by `/spec`: the spec and decisions (planning), the code (build), and the review decisions in `docs/reviews/` (release). Commits never need approval; pushes and PRs do.
+- Everything is committed on the feature branch, created by `/spec`: the spec and decisions (planning), the code (build), and the review decisions in `docs/reviews/` (release). Commits never need approval. Pushes and PRs need the person's OK, with one exception: at the end of `/review`, when no high-impact question is open and no eval is needed, `/review` pushes the feature branch and opens the PR itself.
 - Before review, a topic branch is rebased onto the latest `main`. Code is reviewed by an agent in a separate context that did not write it, then by CI, then by a person. Only a person merges.
 
 ## Learning loop

@@ -1,6 +1,5 @@
 package com.example.assistant.llm;
 
-/** Token counts of one call. */
 public record TokenUsage(int inputTokens, int outputTokens) {
 
     public TokenUsage {

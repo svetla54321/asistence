@@ -3,7 +3,6 @@ package com.example.assistant.llm;
 import java.util.List;
 import java.util.Objects;
 
-/** A chat request: at least one message and the prompt it was built from. */
 public record ChatRequest(List<ChatMessage> messages, PromptRef prompt) {
 
     public ChatRequest {

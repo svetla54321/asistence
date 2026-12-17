@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 
-/** Wires the LLM ports for the configured provider and refuses fakes under profile {@code prod}. */
+/** Refuses the fake provider under profile {@code prod}. */
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(LlmProperties.class)
 class LlmConfiguration {

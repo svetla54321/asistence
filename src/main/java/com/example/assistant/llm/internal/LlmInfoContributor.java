@@ -4,7 +4,6 @@ import java.util.Map;
 import org.springframework.boot.actuate.info.Info;
 import org.springframework.boot.actuate.info.InfoContributor;
 
-/** Shows the active LLM provider and model ids in {@code /actuator/info}. */
 final class LlmInfoContributor implements InfoContributor {
 
     private final Map<String, String> details;

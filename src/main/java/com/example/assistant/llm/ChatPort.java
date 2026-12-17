@@ -2,10 +2,9 @@ package com.example.assistant.llm;
 
 import java.util.function.Consumer;
 
-/** Chat model port. Blocking; callers run on virtual threads. */
+/** Blocking; callers run on virtual threads. */
 public interface ChatPort {
 
-    /** Returns the full answer. */
     ChatResult call(ChatRequest request);
 
     /**

@@ -46,7 +46,6 @@ final class ModuleRules {
         return new ModuleRules(root);
     }
 
-    /** All rules for this root, in a stable order. */
     List<ArchRule> all() {
         return List.of(
                 modulesRespectDependencyTable(),
@@ -55,7 +54,6 @@ final class ModuleRules {
                 modulesAreFreeOfCycles());
     }
 
-    /** A module depends only on the modules its row in {@link #ALLOWED_DEPENDENCIES} lists. */
     ArchRule modulesRespectDependencyTable() {
         return classes()
                 .that()
@@ -64,7 +62,6 @@ final class ModuleRules {
                 .because("AGENTS.md \"Module boundaries\" is the dependency table");
     }
 
-    /** No class reaches into the {@code internal} package of a module other than its own. */
     ArchRule noAccessToOtherModulesInternals() {
         return classes()
                 .that()
@@ -73,7 +70,6 @@ final class ModuleRules {
                 .because("a module's internal package is not part of its API");
     }
 
-    /** Only {@code llm.internal} may use Spring AI types. */
     ArchRule springAiOnlyInsideLlmInternal() {
         return noClasses()
                 .that()
@@ -86,7 +82,6 @@ final class ModuleRules {
                 .because("llm is the only module that talks to model providers");
     }
 
-    /** No dependency cycles between modules. */
     ArchRule modulesAreFreeOfCycles() {
         return slices().matching(root + ".(*)..").should().beFreeOfCycles();
     }

@@ -78,3 +78,31 @@ Format (newest at the bottom):
 - Evidence: T7 commits 57100d7 (planted, red 45 tests, 2 failures, 1 error) and 2b198ee (revert, green 45 tests); the message warning on the first revert
 - Suggested change: `.claude/skills/build/SKILL.md` (or `docs/process/`): for a planted-violation task, sanitize captured output before committing it, and mark the planted commit as expected-red
 - Status: open
+
+### L9 – Records on a port API printed user content in toString
+- Date / step / scope: 2026-12-17 / review / spec 002 (R3)
+- What happened: `ChatMessage`, `ChatRequest`, `ChatResult`, `ChatEvent.Token` and `Embedding` kept the default record `toString()`, which prints message text, answers and the whole vector. Nothing failed, but from phase 2 these carry user questions and group-restricted chunks, and one `log.warn("{}", request)` would copy them out of the `allowed_groups` filter. Only the security reviewer caught it; the spec and the java skill ("keep secrets out of toString") did not make it a task.
+- Evidence: review finding R3, fix commit "002 review: fix R3 port records do not print content", `PortRecordsToStringTest`
+- Suggested change: `.claude/rules/llm-module.md` (or a new rule for DTOs that carry user text or document content): such records override `toString()` with counts and ids only, and a test asserts the content is absent; add "what does toString print?" to the security part of the `/spec` checklist for new public records
+- Status: open
+
+### L10 – Guardrail tests need a positive case too
+- Date / step / scope: 2026-12-17 / review / spec 002 (R4, R7)
+- What happened: the module-rule fixtures were all negative, so a dependency table that is too strict would pass every test while most modules are empty (it would hit topics B–D first). Same shape in AC19: the test read a config value that equals the record default, so it would pass without the file. Both were green tests that could not fail for the reason they exist.
+- Evidence: review findings R4 and R7; fix commits "fix R4 prove the allowed module edges pass" (checked by removing `assistant -> tools` from the table: red) and "fix R7 make the AC19 test prove the import"
+- Suggested change: `docs/process/testing-strategy.md` (architecture and config layers): every guardrail has a "must pass" case next to the "must fail" cases, and a config-binding test uses a non-default value or checks the property source; add "could this test pass if the feature were missing?" to the test-reviewer checklist
+- Status: open
+
+### L11 – One-off manual checks in a task leave no proof
+- Date / step / scope: 2026-12-17 / review / spec 002 (R6)
+- What happened: AC3, AC4, AC5, AC9 and AC15 were checked once in T1 ("checked once, not committed"), but the T1 commit message recorded none of the output, so `/review` had to rerun them (eval profile, dependency tree, a temporary `spring-boot-starter-web`) to build the PR evidence. A later pom edit can still weaken them silently.
+- Evidence: review finding R6; T1 commit 325392d message has no command output
+- Suggested change: `.claude/skills/spec/SKILL.md`: an AC proven by a manual check names where its output goes (task commit message or PR description) and the builder pastes it there; `/spec` weighs a cheap static guard test (pom content, absent files) against manual proof for config-only ACs
+- Status: open
+
+### L12 – Commit hashes in learnings go stale after a rebase
+- Date / step / scope: 2026-12-17 / review / spec 002 (R12)
+- What happened: L8 named the revert as `d813ced`, but the branch has `2b198ee`; the hash was written before the commits were rewritten.
+- Evidence: review finding R12, fix commit "fix R12 revert hash in learnings L8"
+- Suggested change: `.claude/skills/build/SKILL.md`: write commit hashes into learnings only after the last rewrite of those commits, or refer to commits by subject
+- Status: open

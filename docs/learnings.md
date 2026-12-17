@@ -126,4 +126,4 @@ Format (newest at the bottom):
 - What happened: builders followed the `java25-spring-boot` rule "Javadoc on public API" literally, so every record and port method in `llm` got a line such as `/** Returns the full answer. */` or `/** Token counts of one call. */`. Luka found them pointless. 16 of them were removed or cut down to the part that states a contract, a constraint or a reason.
 - Evidence: commit "chore: drop comments that only repeat the name"
 - Suggested change: `.claude/skills/java25-spring-boot/SKILL.md` (Working modes, Generating code): "Javadoc only where it says what the signature cannot: ordering, units, null or empty semantics, side effects, exceptions, thread safety; a comment explains why, a constraint or a trap, never what"; add "comment repeats the name" to the correctness or test reviewer checklist
-- Status: open
+- Status: applied 2026-12-17 at Luka's request (java25-spring-boot SKILL.md and effective-java.md, python-secure-modern, correctness-reviewer)

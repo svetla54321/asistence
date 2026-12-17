@@ -545,5 +545,7 @@ final class SessionPolicy {
   abbreviate (`customerRepository`, not `custRepo`).
 - Comments explain **why** (constraints, trade-offs, links to decisions), never restate **what** the
   code says. Delete commented-out code; version control remembers it.
-- Javadoc (classic `/** */` or Markdown `///`) on all public API: a one-sentence summary, parameters,
-  return value, exceptions, nullness (or JSpecify annotations), and thread-safety.
+- Javadoc (classic `/** */`, the style this repo uses) on public API only where it adds what the
+  signature and names do not: ordering, units, null or empty semantics (or JSpecify annotations),
+  side effects, exceptions a caller must handle, thread safety. Skip it on records and methods whose
+  names say everything; a summary sentence that restates the name is noise.

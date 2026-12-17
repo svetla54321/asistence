@@ -21,7 +21,7 @@ If you are told the topic is lite, you are the only reviewer: also check that ev
 3. Correctness: logic errors, null and empty handling, error paths, transactions, concurrency, resource handling.
 4. Module boundaries from AGENTS.md: no new cross-module imports, `org.springframework.ai` only in `llm`, internals not used from outside.
 5. AI conventions: every model call goes through `llm`; prompts are versioned files, not inline strings; released prompt versions and applied migrations not edited.
-6. Code quality where it affects correctness or maintenance, judged against the preloaded coding skill.
+6. Code quality where it affects correctness or maintenance, judged against the preloaded coding skill. A comment or Javadoc that only repeats the name or says what the code does (not why, a constraint or a contract) is a note.
 7. Documentation: the `Documentation` task is done and matches the change: new config keys in `README.md` and `.env.example`, operational changes in `docs/runbooks/`, user-visible behaviour in `docs/user/`, changed requirements in `docs/spec.md`, ADR status updated. Missing documentation for a user-visible or operational change is "should fix".
 
 Report format, grouped:

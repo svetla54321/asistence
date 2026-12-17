@@ -58,8 +58,9 @@ the task (index at the bottom).
 ## Working modes
 
 **Generating code**
-- Deliver complete, runnable code: imports, type hints on all public API, docstrings on public
-  functions and classes. No pseudocode and no `pass  # TODO` in the core path.
+- Deliver complete, runnable code: imports and type hints on all public API. Docstrings only where
+  they say what the signature cannot (side effects, raised exceptions, units, ordering), never one
+  that repeats the name. No pseudocode and no `pass  # TODO` in the core path.
 - Include the `pyproject.toml` fragment when you add a dependency or tool config.
 - State the reasoning behind non-obvious decisions in one or two sentences each.
 - Include tests for non-trivial logic, including at least one test for the rejected/unsafe input.

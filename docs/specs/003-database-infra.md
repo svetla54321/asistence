@@ -1,6 +1,6 @@
 # 003 – Database and local infrastructure
 
-Status: draft
+Status: approved
 Mode: full – data model, first migration, new dependencies (JDBC, Flyway, Testcontainers, Docker Compose); fails every lite criterion in playbook section 9
 Issue: #3
 Owner: Luka Svetlečić

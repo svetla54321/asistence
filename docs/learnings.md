@@ -106,3 +106,10 @@ Format (newest at the bottom):
 - Evidence: review finding R12, fix commit "fix R12 revert hash in learnings L8"
 - Suggested change: `.claude/skills/build/SKILL.md`: write commit hashes into learnings only after the last rewrite of those commits, or refer to commits by subject
 - Status: open
+
+### L13 – Smaller review findings a rule would have caught
+- Date / step / scope: 2026-12-17 / review / spec 002 (R1, R2, R5, R8)
+- What happened: R1, only `chatPort` switched on the provider while `embeddingPort` and the info contributor hard-coded the fake, so a second provider would leave embeddings fake without a compile error. R2, `@ConditionalOnMissingBean` was used in a plain `@Configuration` to publish an app-wide `Clock` from `llm.internal`; it is only reliable in auto-configuration. R5, negative tests matched short class names ("Caller", "Port"). R8, a fixture folder was literally named `llm.internal`.
+- Evidence: review findings R1, R2, R5, R8 and their fix commits
+- Suggested change: `.claude/skills/java25-spring-boot/references/spring-boot.md`: `@ConditionalOnMissingBean` only in auto-configuration, and a module does not publish shared infrastructure beans from `internal`; spec template for provider wiring: every port bean and every reported model id comes from one exhaustive switch on the provider; test-reviewer checklist: assert fully qualified names in violation messages; folder = package path for test sources
+- Status: open

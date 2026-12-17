@@ -6,6 +6,7 @@ import com.example.assistant.llm.ChatPort;
 import com.example.assistant.llm.EmbeddingPort;
 import com.example.assistant.llm.internal.fake.FakeChatPort;
 import com.example.assistant.llm.internal.fake.FakeEmbeddingPort;
+import java.time.Clock;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
@@ -39,6 +40,7 @@ class LlmConfigurationTest {
             assertThat(context).hasNotFailed();
             assertThat(context.getBean(ChatPort.class)).isInstanceOf(FakeChatPort.class);
             assertThat(context.getBean(EmbeddingPort.class)).isInstanceOf(FakeEmbeddingPort.class);
+            assertThat(context).doesNotHaveBean(Clock.class);
         });
     }
 

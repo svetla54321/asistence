@@ -5,7 +5,6 @@ import com.example.assistant.llm.EmbeddingPort;
 import com.example.assistant.llm.internal.fake.FakeChatPort;
 import com.example.assistant.llm.internal.fake.FakeEmbeddingPort;
 import java.time.Clock;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,15 +24,9 @@ class LlmConfiguration {
     }
 
     @Bean
-    @ConditionalOnMissingBean
-    Clock clock() {
-        return Clock.systemUTC();
-    }
-
-    @Bean
-    ChatPort chatPort(LlmProperties properties, Clock clock) {
+    ChatPort chatPort(LlmProperties properties) {
         return switch (properties.provider()) {
-            case FAKE -> new FakeChatPort(clock, properties.fake().tokenDelay());
+            case FAKE -> new FakeChatPort(Clock.systemUTC(), properties.fake().tokenDelay());
         };
     }
 

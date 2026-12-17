@@ -95,7 +95,7 @@ The person decides in planning; Claude decides during development and asks only 
 - Specs live in `docs/specs/` (copy `_TEMPLATE.md`): acceptance criteria, all decisions with who decided them, and small ordered tasks. The spec is the single source of detail; the issue only links to it.
 - Code without an approved spec only for bug fixes and small refactors.
 - Decisions that change module boundaries, the data model or a provider get an ADR in `docs/adr/`.
-- Everything is committed on the feature branch, created by `/spec`: the spec and decisions (planning), the code (build), and the review decisions in `docs/reviews/` (release). Commits never need approval. Pushes and PRs need the person's OK, with one exception: at the end of `/review`, when no high-impact question is open and no eval is needed, `/review` pushes the feature branch and opens the PR itself.
+- Everything is committed on the feature branch, created by `/spec`: the spec and decisions (planning), the code (build), and the review decisions in `docs/reviews/` (release). Commits, pushes of a feature, fix, chore or plan branch, and opening its PR never need approval: when the work is done and green locally, push and open the PR, then report the link. Only a person merges, and nothing is pushed to `main`.
 - Before review, a topic branch is rebased onto the latest `main`. Code is reviewed by an agent in a separate context that did not write it, then by CI, then by a person. Only a person merges.
 
 ## Learning loop

@@ -29,7 +29,7 @@ Skillove, agente, pravila i procesne dokumente Claude smije mijenjati samo kroz 
 
 Stop hook u svakom koraku koji mijenja kod pokrene format i testove; Claude ne može stati dok ne prođu.
 
-Sve se commita na feature granu koju napravi `/spec`: vaše odluke iz planiranja (spec), kod i sitne odluke iz izrade, te odluke iz reviewa (`docs/reviews/`). Commit nikad ne traži potvrdu. Push i PR traže, osim na kraju reviewa (`/review`): ako nema otvorenih odluka velikog utjecaja i ne trebaju evali, Claude sam pusha granu i otvori PR.
+Sve se commita na feature granu koju napravi `/spec`: vaše odluke iz planiranja (spec), kod i sitne odluke iz izrade, te odluke iz reviewa (`docs/reviews/`). Commit, push grane i otvaranje PR-a nikad ne traže potvrdu: kad je posao gotov i lokalno zelen, Claude sam pusha i otvori PR te javi link. Merge radite samo vi, a na `main` se ništa ne pusha.
 
 Tko odlučuje: u planiranju (`/phase`, `/idea`, `/spec`, `/retro`) vi odlučujete o svemu. U razvoju (izrada, review, ispravci) Claude sam donosi i zapisuje sitne odluke, a pita vas samo za odluke velikog utjecaja: nova biblioteka, provider ili plaćeni servis, granice modula, model podataka ili migracija koja mijenja postojeće podatke, sigurnost i prava pristupa, ponašanje za korisnika koje spec ne opisuje, opseg (izbacivanje ili odgađanje kriterija), trošak, infrastruktura i deploy, brisanje podataka i sve što se teško vraća. Sve sitne odluke vidite u PR-u i možete ih tamo poništiti.
 

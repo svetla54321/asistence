@@ -44,13 +44,24 @@ class LlmConfigurationTest {
         });
     }
 
+    /**
+     * AC19. The file's {@code 0ms} equals the record default, so the bound value alone proves nothing: the proof is
+     * that the property exists only when config data (application.yml and its imports) is loaded.
+     */
     @Test
-    void bindsTokenDelayFromConfigFile() {
+    void importsTokenDelayFromConfigLlmYml() {
+        runner.withPropertyValues("assistant.llm.provider=fake")
+                .run(context -> assertThat(context.getEnvironment().getProperty("assistant.llm.fake.token-delay"))
+                        .isNull());
+
         runner.withInitializer(new ConfigDataApplicationContextInitializer())
                 .withPropertyValues("assistant.llm.provider=fake")
                 .run(context -> {
                     assertThat(context.getEnvironment().getProperty("assistant.llm.fake.token-delay"))
                             .isEqualTo("0ms");
+                    assertThat(context.getEnvironment().getPropertySources().stream()
+                                    .map(source -> source.getName()))
+                            .anyMatch(name -> name.contains("config/llm.yml"));
                     assertThat(context.getBean(LlmProperties.class).fake().tokenDelay())
                             .isEqualTo(Duration.ZERO);
                 });

@@ -120,3 +120,10 @@ Format (newest at the bottom):
 - Evidence: local `bash scripts/ci/check-process.sh` → "has unchecked tasks"; commit "002 review: tick acceptance criteria proven in review"
 - Suggested change: `.claude/skills/review/SKILL.md` step 1 or 10: tick each AC when its proof is in the AC → proof table (or narrow `check-process.sh` to task boxes under `## Tasks`); README prerequisites: a real Python 3 on PATH as `python3`, not only `py -3`, or call the script through `py -3` on Windows
 - Status: open
+
+### L15 – "Javadoc on public API" produced comments that repeat the name
+- Date / step / scope: 2026-12-17 / chore / spec 002 code
+- What happened: builders followed the `java25-spring-boot` rule "Javadoc on public API" literally, so every record and port method in `llm` got a line such as `/** Returns the full answer. */` or `/** Token counts of one call. */`. Luka found them pointless. 16 of them were removed or cut down to the part that states a contract, a constraint or a reason.
+- Evidence: commit "chore: drop comments that only repeat the name"
+- Suggested change: `.claude/skills/java25-spring-boot/SKILL.md` (Working modes, Generating code): "Javadoc only where it says what the signature cannot: ordering, units, null or empty semantics, side effects, exceptions, thread safety; a comment explains why, a constraint or a trap, never what"; add "comment repeats the name" to the correctness or test reviewer checklist
+- Status: open

@@ -22,3 +22,16 @@ Cost: unknown (Team plan, usage shows only account-wide limit percentages, no pe
 | R12 | note | correctness | `docs/learnings.md` L8 gives the revert as `d813ced`; the revert on the branch is `2b198ee` | fix | |
 | R13 | note | correctness | `FakeChatPort.java:70`: a request with no USER message gives a double space and an empty `Token("")` | reject | Not covered by the spec and harmless; the concatenation still matches |
 | R14 | note | tests | No weakened tests, fakes used everywhere, no eval cases needed | reject | Confirmation, nothing to change |
+
+## Second pass (fix commits 3cb1b20..3947252)
+
+All fixed findings confirmed resolved by the reviewer who raised them (correctness: R1, R2, R7, R8, R12; security: R3; tests: R4, R5, R6, R7). New findings from this pass were decided by Claude under Luka Svetlečić's instruction of 2026-12-17 to do whatever it judges necessary.
+
+| # | Group | Reviewer | Finding (file:line) | Decision | Reason (if rejected) |
+| --- | --- | --- | --- | --- | --- |
+| R15 | should fix | correctness | `docs/specs/002-build-skeleton.md:239`: spec still said `Embedding` toString is by content, contradicting R3 | fix | |
+| R16 | note | correctness | `docs/specs/002-build-skeleton.md:306`: T4 test list named the old `bindsTokenDelayFromConfigFile` | fix | |
+| R17 | note | correctness | `LlmConfigurationTest.importsTokenDelayFromConfigLlmYml`: checked only that a `config/llm.yml` source exists, not that it holds the value | fix | |
+| R18 | should fix | tests | R6 evidence printed grep exit codes as hit counts for AC9 and AC15 (`1` meant no match) | fix | |
+| R19 | note | tests | R1 has no test with a second provider | reject | Only `FAKE` exists; the exhaustive switches fail the compile when a provider is added, and that topic adds the test |
+| R20 | note | security | `ChatResult.toString()` prints `modelId`; real model ids must not carry deployment names or account details | reject | Nothing to change now; belongs to the phase 2 provider topic |

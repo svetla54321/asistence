@@ -113,3 +113,10 @@ Format (newest at the bottom):
 - Evidence: review findings R1, R2, R5, R8 and their fix commits
 - Suggested change: `.claude/skills/java25-spring-boot/references/spring-boot.md`: `@ConditionalOnMissingBean` only in auto-configuration, and a module does not publish shared infrastructure beans from `internal`; spec template for provider wiring: every port bean and every reported model id comes from one exhaustive switch on the provider; test-reviewer checklist: assert fully qualified names in violation messages; folder = package path for test sources
 - Status: open
+
+### L14 – CI requires ticked acceptance criteria, but no skill says who ticks them
+- Date / step / scope: 2026-12-17 / review / spec 002
+- What happened: `scripts/ci/check-process.sh` fails on any `- [ ]` in an approved spec, and the template's acceptance criteria are checkboxes. `/build` ticks only the task boxes, and `/review` does not mention the AC boxes, so the branch would have failed "Process checks" on its first push. `/review` ticked them after collecting the proof. The local run of the same script also fails on Windows because `python3` is only the Microsoft Store alias, so the setup-consistency step cannot be checked before CI.
+- Evidence: local `bash scripts/ci/check-process.sh` → "has unchecked tasks"; commit "002 review: tick acceptance criteria proven in review"
+- Suggested change: `.claude/skills/review/SKILL.md` step 1 or 10: tick each AC when its proof is in the AC → proof table (or narrow `check-process.sh` to task boxes under `## Tasks`); README prerequisites: a real Python 3 on PATH as `python3`, not only `py -3`, or call the script through `py -3` on Windows
+- Status: open

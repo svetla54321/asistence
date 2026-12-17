@@ -38,12 +38,18 @@ class LlmConfiguration {
     }
 
     @Bean
-    EmbeddingPort embeddingPort() {
-        return new FakeEmbeddingPort();
+    EmbeddingPort embeddingPort(LlmProperties properties) {
+        return switch (properties.provider()) {
+            case FAKE -> new FakeEmbeddingPort();
+        };
     }
 
     @Bean
-    LlmInfoContributor llmInfoContributor(LlmProperties properties, ChatPort chat, EmbeddingPort embedding) {
-        return new LlmInfoContributor(properties.provider().id(), FakeChatPort.MODEL_ID, embedding.modelId());
+    LlmInfoContributor llmInfoContributor(LlmProperties properties, EmbeddingPort embedding) {
+        // ChatPort has no modelId(), so the chat model id comes from the same per-provider switch as the bean
+        String chatModelId = switch (properties.provider()) {
+            case FAKE -> FakeChatPort.MODEL_ID;
+        };
+        return new LlmInfoContributor(properties.provider().id(), chatModelId, embedding.modelId());
     }
 }

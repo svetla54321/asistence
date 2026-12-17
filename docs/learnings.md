@@ -127,3 +127,17 @@ Format (newest at the bottom):
 - Evidence: commit "chore: drop comments that only repeat the name"
 - Suggested change: `.claude/skills/java25-spring-boot/SKILL.md` (Working modes, Generating code): "Javadoc only where it says what the signature cannot: ordering, units, null or empty semantics, side effects, exceptions, thread safety; a comment explains why, a constraint or a trap, never what"; add "comment repeats the name" to the correctness or test reviewer checklist
 - Status: applied 2026-12-17 at Luka's request (java25-spring-boot SKILL.md and effective-java.md, python-secure-modern, correctness-reviewer)
+
+### L16 – Guards block files the plan asks for
+- Date / step / scope: 2026-12-17 / plan / spec 003
+- What happened: the phase plan gives topic B `.env.example` and V1, but `protect-paths.sh` and the deny rules in `.claude/settings.json` match `.env.*`, so Claude can neither write nor read `.env.example`; and the hook treats any tracked migration as applied, so V1 cannot be fixed on its own branch after a review finding. The docker allow rules from the phase plan's "Before wave 1" were also not added. Found by the risk advisor and the challenger, not by `/phase`.
+- Evidence: `.claude/hooks/protect-paths.sh` (`.env|.env.*` case, `git ls-files --error-unmatch` for migrations); `.claude/settings.json` deny `Read(/.env.*)`, `Edit(/.env.*)`; docs/specs/003-database-infra.md D16–D18
+- Suggested change: `.claude/skills/phase/SKILL.md`: for every file a topic will create, check it against the hooks and the settings deny rules; `/phase` final step checks with `gh api` / settings that "Before wave 1" items are done (see pilot notebook)
+- Status: open
+
+### L17 – Image pins in a phase plan go stale before the topic starts
+- Date / step / scope: 2026-12-17 / plan / spec 003
+- What happened: the phase plan pinned `pgvector/pgvector:0.8.2-pg18` one day earlier; Docker Hub already had 0.8.3–0.8.7 (HNSW vacuum corruption fixes) and 1.0.0. Only the architecture advisor checked the registry.
+- Evidence: Docker Hub tags list on 2026-12-17; docs/specs/003-database-infra.md D9
+- Suggested change: `.claude/skills/spec/SKILL.md` (and the architecture-planner brief): check every image and dependency pin against the registry and the changelog during `/spec`, even when the phase plan names one
+- Status: open

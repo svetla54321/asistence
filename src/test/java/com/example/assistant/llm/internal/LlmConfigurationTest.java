@@ -60,8 +60,10 @@ class LlmConfigurationTest {
                     assertThat(context.getEnvironment().getProperty("assistant.llm.fake.token-delay"))
                             .isEqualTo("0ms");
                     assertThat(context.getEnvironment().getPropertySources().stream()
-                                    .map(source -> source.getName()))
-                            .anyMatch(name -> name.contains("config/llm.yml"));
+                                    .filter(source -> source.getName().contains("config/llm.yml")))
+                            .singleElement()
+                            .satisfies(source -> assertThat(source.getProperty("assistant.llm.fake.token-delay"))
+                                    .hasToString("0ms"));
                     assertThat(context.getBean(LlmProperties.class).fake().tokenDelay())
                             .isEqualTo(Duration.ZERO);
                 });

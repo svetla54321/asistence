@@ -3,7 +3,7 @@ package com.example.assistant.llm;
 import java.util.Arrays;
 import java.util.Objects;
 
-/** A vector. Copies the array on the way in and out; equality compares contents. */
+/** Copies the array on the way in and out; equality compares contents. */
 public record Embedding(float[] vector) {
 
     public Embedding {

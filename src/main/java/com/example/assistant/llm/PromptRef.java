@@ -2,7 +2,7 @@ package com.example.assistant.llm;
 
 import java.util.Objects;
 
-/** Reference to a versioned prompt (`prompts/<name>/v<version>.st`). */
+/** Points to {@code prompts/<name>/v<version>.st}. */
 public record PromptRef(String name, int version) {
 
     public PromptRef {

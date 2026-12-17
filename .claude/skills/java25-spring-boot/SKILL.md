@@ -53,8 +53,11 @@ files hold the depth. Before writing non-trivial code, read the reference that m
 ## Working modes
 
 **Generating code**
-- Deliver complete, compilable code: package, imports, types, and Javadoc on public API. No
-  pseudocode and no `// TODO: implement` in the core path.
+- Deliver complete, compilable code: package, imports and types. Javadoc only where it says what the
+  signature and names cannot: ordering, units, null or empty semantics, side effects, exceptions a
+  caller must handle, thread safety. Never a Javadoc that repeats the name (`/** Returns the full
+  answer. */` on `call`, `/** Token counts of one call. */` on `TokenUsage`). No pseudocode and no
+  `// TODO: implement` in the core path.
 - State the reasoning behind non-obvious decisions in one or two sentences each.
 - Include tests for non-trivial logic: a plain JUnit test for domain logic, and a Spring test slice
   only when framework wiring is what is under test.

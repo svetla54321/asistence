@@ -5,7 +5,7 @@ import java.util.Objects;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Settings under {@code assistant.llm}. There is no default provider on purpose. */
+/** No default provider on purpose: startup fails until {@code assistant.llm.provider} is set. */
 @ConfigurationProperties("assistant.llm")
 public record LlmProperties(Provider provider, @DefaultValue Fake fake) {
 
@@ -17,7 +17,6 @@ public record LlmProperties(Provider provider, @DefaultValue Fake fake) {
         Objects.requireNonNull(fake, "fake");
     }
 
-    /** Available providers; phase 1 has only the fake. */
     public enum Provider {
         FAKE;
 
@@ -26,7 +25,6 @@ public record LlmProperties(Provider provider, @DefaultValue Fake fake) {
         }
     }
 
-    /** Settings of the fake provider. */
     public record Fake(Duration tokenDelay) {
 
         public Fake {

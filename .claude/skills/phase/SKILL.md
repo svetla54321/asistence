@@ -45,5 +45,5 @@ Planning step, above `/spec`: phase (milestone) → topics (issue + spec + branc
     - milestone `Faza $phase – <name>`, description = the done-when line: `gh api repos/{owner}/{repo}/milestones -f title=... -f description=...`
     - one issue per topic: `gh issue create --milestone ... --label topic`; body: outcome, covered items and requirements, `Depends on #N`, wave, shared files, risks and decisions that the topic's `/spec` must still settle, "Spec: run /spec <this issue number>"
     - fill the issue numbers into `docs/phases/phase-$phase.md` and commit.
-12. Ask me whether to push `plan/phase-$phase` and open a docs-only PR for the plan (I merge it).
+12. Push `plan/phase-$phase` and open a docs-only PR for the plan without asking, then give me the link (I merge it).
 13. End with how to start wave 1: for each topic, a separate terminal with `claude -w <issue number>-<kebab-name>`, then `/spec <issue number>` there.

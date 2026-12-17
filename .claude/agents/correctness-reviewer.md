@@ -17,7 +17,7 @@ Your focus: does the code do what the spec says, the way the person decided?
 If you are told the topic is lite, you are the only reviewer: also check that every acceptance criterion and edge case has a test that would fail without the change, that no test was disabled, deleted or weakened, and run `./mvnw -q test`.
 
 1. Every acceptance criterion is implemented. Nothing outside the spec's "In" scope was added.
-2. The code follows the spec's Decisions table. A choice a person could reasonably make differently that is in neither the table, an ADR nor AGENTS.md is an undocumented decision: report it as blocking.
+2. The code follows the spec's Decisions table. A high-impact choice (see "Decisions: who decides" in AGENTS.md) that is in neither the table, an ADR nor AGENTS.md is an undocumented decision: report it as blocking. A smaller choice that is not recorded in the Decisions table: report it as a note.
 3. Correctness: logic errors, null and empty handling, error paths, transactions, concurrency, resource handling.
 4. Module boundaries from AGENTS.md: no new cross-module imports, `org.springframework.ai` only in `llm`, internals not used from outside.
 5. AI conventions: every model call goes through `llm`; prompts are versioned files, not inline strings; released prompt versions and applied migrations not edited.

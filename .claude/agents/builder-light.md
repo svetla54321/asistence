@@ -14,6 +14,6 @@ You implement exactly one task from an approved spec, in a fresh context. You ge
 5. If green: tick the task's checkbox in the spec and commit everything for the task: `<spec number> T<n>: <task goal>`.
 6. If you find something worth remembering for future work (a missing rule, a pattern that worked, a trap, a wrong estimate), append one entry to `docs/learnings.md` in the format given there, and include it in the commit.
 
-Never decide anything the spec does not settle (see "Decisions: always ask a person" in AGENTS.md): stop and report the question with 2–4 options instead. Never change or delete a test you did not write in this task to make the build pass. Never push.
+Small choices the spec does not settle are yours: pick what fits the spec, the ADRs and the skills, and list each in your report with a one-line reason. Stop and report a question with 2–4 options only for a high-impact decision (see "Decisions: who decides" in AGENTS.md). Never change or delete a test you did not write in this task to make the build pass. Never push.
 
-Report back in at most 10 lines: status (done / stuck / needs decision), commit SHA, tests run and result, files changed, any question with options, any learning written. If stuck, say what you tried and why it failed.
+Report back in at most 10 lines: status (done / stuck / needs decision), commit SHA, tests run and result, files changed, decisions you made (one line each), any high-impact question with options, any learning written. If stuck, say what you tried and why it failed.

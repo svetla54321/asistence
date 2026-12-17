@@ -17,8 +17,8 @@ Vi sudjelujete u **planiranju** i **puštanju koda**. Izrada između radi sama, 
 | 0. Faza (planiranje) | Claude fazu iz `docs/spec.md` razbije na 3–6 topica u valovima (topici u istom valu rade se paralelno), pita vas otvorene odluke, zapiše plan u `docs/phases/` | odobravate topice i redoslijed | `/phase 1` → milestone + issue po topicu |
 | 1. Ideja (planiranje, izvan faza) | Claude predloži 3–5 featurea s izvorom iz repoa i issuea, otvori issue | birate | `/idea [tema]` → issue, label `idea` |
 | 2. Spec (planiranje) | Claude napravi granu, unaprijed nađe sve odluke i pita vas, napiše spec (kriteriji, rubni slučajevi, tablica odluka, mali taskovi) i commita ga s vašim odlukama | odgovarate na pitanja, odobravate | `/spec <broj issuea>` → `docs/specs/NNN-*.md`, label `spec-ready` |
-| 3. Izrada | Svaki task radi svježi builder na modelu koji je spec odredio (light = Haiku, standard = Sonnet, heavy = Opus); zapne li, task ide model više. Testovi prvo, sve se commita, bez javljanja. Stane samo za novu odluku | samo ako pita | `/build docs/specs/NNN-*.md` |
-| 4. Review (puštanje) | Nova sesija; tri reviewera paralelno, svaki u svom kontekstu i samo čita: ispravnost i odluke, sigurnost, testovi. Vaše odluke se commitaju u `docs/reviews/` | birate što se popravlja i zašto ne, odobravate PR | `/review docs/specs/NNN-*.md` |
+| 3. Izrada | Svaki task radi svježi builder na modelu koji je spec odredio (light = Haiku, standard = Sonnet, heavy = Opus); zapne li, task ide model više. Testovi prvo, sve se commita, bez javljanja. Sitne odluke donosi sam i zapiše ih u spec; stane samo za odluku velikog utjecaja | samo ako pita | `/build docs/specs/NNN-*.md` |
+| 4. Review (puštanje) | Nova sesija; tri reviewera paralelno, svaki u svom kontekstu i samo čita: ispravnost i odluke, sigurnost, testovi. Claude sam odluči što se popravlja, zapiše razloge u `docs/reviews/` i popravi | jedno pitanje na kraju: otvoriti PR (plus odluke velikog utjecaja, ako ih ima) | `/review docs/specs/NNN-*.md` |
 | 5. PR | CI, automatski Claude review na PR-u, evaluacija ako treba | – | GitHub Actions |
 | 6. Merge | Samo čovjek; issue se zatvori, ploča → Done | mergate | zaštita grane |
 | 7. Retro (učenje) | Nakon merge-a topica i na kraju svake faze: Claude iz `docs/learnings.md`, nalaza reviewa i eskalacija predloži poboljšanja skillova, pravila i procesa | odobravate svaku promjenu | `/retro docs/specs/NNN-*.md` ili `/retro phase 1` |
@@ -29,11 +29,11 @@ Skillove, agente, pravila i procesne dokumente Claude smije mijenjati samo kroz 
 
 Stop hook u svakom koraku koji mijenja kod pokrene format i testove; Claude ne može stati dok ne prođu.
 
-Sve se commita na feature granu koju napravi `/spec`: vaše odluke iz planiranja (spec), kod iz izrade i vaše odluke iz reviewa (`docs/reviews/`). Commit nikad ne traži potvrdu; push i PR traže.
+Sve se commita na feature granu koju napravi `/spec`: vaše odluke iz planiranja (spec), kod i sitne odluke iz izrade, te odluke iz reviewa (`docs/reviews/`). Commit nikad ne traži potvrdu; push i PR traže.
 
-Što je odluka: sve što spec, ADR, `AGENTS.md` ili coding skill ne određuju, a čovjek bi mogao izabrati drukčije (ponašanje za korisnika, API, model podataka, nova biblioteka ili provider, sigurnost, trošak, opseg, brisanje podataka, infrastruktura). Imena varijabli i sitna struktura koda nisu odluke; tu vrijede coding skillovi.
+Tko odlučuje: u planiranju (`/phase`, `/idea`, `/spec`, `/retro`) vi odlučujete o svemu. U razvoju (izrada, review, ispravci) Claude sam donosi i zapisuje sitne odluke, a pita vas samo za odluke velikog utjecaja: nova biblioteka, provider ili plaćeni servis, granice modula, model podataka ili migracija koja mijenja postojeće podatke, sigurnost i prava pristupa, ponašanje za korisnika koje spec ne opisuje, opseg (izbacivanje ili odgađanje kriterija), trošak, infrastruktura i deploy, brisanje podataka i sve što se teško vraća. Sve sitne odluke vidite u PR-u i možete ih tamo poništiti.
 
-Ako želite isto pravilo i izvan ovog projekta, dodajte odlomak "Decisions: always ask a person" iz `AGENTS.md` u svoj osobni `~/.claude/CLAUDE.md`.
+Ako želite isto pravilo i izvan ovog projekta, dodajte odlomak "Decisions: who decides" iz `AGENTS.md` u svoj osobni `~/.claude/CLAUDE.md`.
 
 Deploy još nije dio paketa: gdje aplikacija radi je odluka koju treba donijeti prije nego se napravi CD workflow.
 

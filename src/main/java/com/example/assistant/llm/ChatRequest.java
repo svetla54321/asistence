@@ -14,4 +14,10 @@ public record ChatRequest(List<ChatMessage> messages, PromptRef prompt) {
             throw new IllegalArgumentException("messages must not be empty");
         }
     }
+
+    /** Counts and the prompt only: messages hold user questions and retrieved chunks. */
+    @Override
+    public String toString() {
+        return "ChatRequest[messages=%d, prompt=%s v%d]".formatted(messages.size(), prompt.name(), prompt.version());
+    }
 }

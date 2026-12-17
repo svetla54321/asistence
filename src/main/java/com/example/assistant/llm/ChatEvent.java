@@ -10,6 +10,11 @@ public sealed interface ChatEvent {
         public Token {
             Objects.requireNonNull(text, "text");
         }
+
+        @Override
+        public String toString() {
+            return "Token[chars=%d]".formatted(text.length());
+        }
     }
 
     /** Final event, emitted exactly once. */

@@ -13,4 +13,11 @@ public record ChatResult(String text, String modelId, TokenUsage usage, FinishRe
         Objects.requireNonNull(finishReason, "finishReason");
         Objects.requireNonNull(latency, "latency");
     }
+
+    /** Leaves out the answer text, which can quote restricted documents. */
+    @Override
+    public String toString() {
+        return "ChatResult[chars=%d, modelId=%s, usage=%s, finishReason=%s, latency=%s]"
+                .formatted(text.length(), modelId, usage, finishReason, latency);
+    }
 }

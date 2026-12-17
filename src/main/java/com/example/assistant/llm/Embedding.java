@@ -26,8 +26,9 @@ public record Embedding(float[] vector) {
         return Arrays.hashCode(vector);
     }
 
+    /** Dimension only: embeddings can be partly inverted back to the text. */
     @Override
     public String toString() {
-        return "Embedding" + Arrays.toString(vector);
+        return "Embedding[dimension=%d]".formatted(vector.length);
     }
 }
